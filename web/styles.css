@@ -1,0 +1,210 @@
+/* ===== Base + Theme ===== */
+:root{
+  --bg: #0f1221;
+  --panel: #151933;
+  --panel-2: #11152b;
+  --text: #e9ecf1;
+  --muted: #a7b0c0;
+  --primary: #6c8cff;      /* accent */
+  --primary-2: #4b6dff;
+  --border: #27304b;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(108,140,255,.18), transparent 60%),
+    radial-gradient(900px 600px at 120% 20%, rgba(139,92,246,.18), transparent 60%),
+    linear-gradient(180deg, #0b0e1a, #0f1221 30%, #0f1221);
+}
+
+/* ===== Layout ===== */
+main, body > div, body{
+  display: block;
+}
+body > *:not(header) { width: 100%; }
+.container{
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ===== Topbar (your H1 + any future actions) ===== */
+h1{
+  font-size: clamp(24px, 2.4vw + 12px, 38px);
+  margin: 0 0 16px;
+  letter-spacing: .3px;
+}
+.sub { color: var(--muted); font-size: 13px; }
+
+/* ===== Cards ===== */
+.card{
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 16px 0;
+  box-shadow: var(--shadow);
+}
+.card h2{
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ===== Forms ===== */
+label{ display:block; margin: 10px 0 6px; color: var(--muted); font-size: 13px; }
+input, select{
+  width: 100%;
+  padding: 10px 12px;
+  background: #0c1024;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border .15s ease, box-shadow .15s ease, transform .08s ease;
+}
+input::placeholder{ color: #6c7390; }
+input:focus{
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(108,140,255,.15);
+}
+form .row{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 12px;
+}
+@media (max-width: 720px){
+  .container{ padding: 16px; }
+  form .row{ grid-template-columns: 1fr; }
+}
+
+/* ===== Buttons ===== */
+button{
+  appearance: none;
+  border: 1px solid var(--border);
+  background: #0e1330;
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform .06s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+button:hover{ background: #12183d; border-color: #32406c; }
+button:active{ transform: translateY(1px); }
+
+#submitBtn,
+.btn-mark-window{
+  background: linear-gradient(180deg, var(--primary), var(--primary-2));
+  border: 1px solid #2740c9;
+  color: white;
+  font-weight: 600;
+}
+#submitBtn:hover,
+.btn-mark-window:hover{
+  filter: brightness(1.05);
+  box-shadow: 0 8px 20px rgba(108,140,255,.25);
+}
+
+.btn-edit{
+  border-color: #375cdd;
+  color: #cdd7ff;
+}
+.btn-edit:hover{ background: #14206b; border-color: #4a74ff; }
+
+.btn-delete{
+  border-color: #6b2630;
+  color: #ffd6db;
+}
+.btn-delete:hover{ background: #3a0f14; border-color: #a12b3a; }
+
+/* Secondary small actions row */
+.actions-row{
+  display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px;
+}
+
+/* ===== Tables ===== */
+table{
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b0f24;
+}
+thead th{
+  background: #0e1433;
+  color: #d7dcff;
+  font-weight: 700;
+  text-align: left;
+  padding: 12px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 1;
+}
+tbody td{
+  padding: 12px;
+  border-bottom: 1px solid #1c2440;
+  font-size: 14px;
+}
+tbody tr:nth-child(odd){ background: #0e1330; }
+tbody tr:hover{ background: #12183d; }
+
+table + p#grandTotal{
+  margin: 10px 0 0;
+  font-weight: 600;
+}
+
+/* ===== Inline badges (Paid/Unpaid etc.) ===== */
+.badge{
+  display:inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.2;
+  border: 1px solid transparent;
+}
+.badge-paid{
+  background: rgba(34,197,94,.12);
+  color: #63e38e;
+  border-color: rgba(34,197,94,.35);
+}
+.badge-unpaid{
+  background: rgba(245,158,11,.12);
+  color: #ffc96b;
+  border-color: rgba(245,158,11,.35);
+}
+
+/* ===== Info rows, separators ===== */
+hr{
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
+}
+.info{
+  background: #0e1433;
+  border: 1px dashed #314072;
+  color: #c9d2f2;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* ===== Utility spacing ===== */
+.mt-0{ margin-top: 0 !important; }
+.mt-8{ margin-top: 8px !important; }
+.mt-12{ margin-top: 12px !important; }
+.mt-16{ margin-top: 16px !important; }
+.center{ text-align: center; }
+
+/* ===== Scroll handling on small screens ===== */
+.card table{ display: block; overflow-x: auto; }
